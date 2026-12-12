@@ -392,6 +392,21 @@ namespace _720 {
     value: tempv;
   }
 
+  /** Current system demand */
+  @inherit(r_1)
+  @ext(0x48, 0)
+  model SystemDemand {
+    @values(Values_SystemDemand)
+    value: UIN;
+  }
+
+  enum Values_SystemDemand {
+    standby: 0,
+    heating: 1,
+    cooling: 2,
+    dhw: 3,
+  }
+
   /** system flow temperature */
   @inherit(r_1)
   @ext(0x4b, 0)

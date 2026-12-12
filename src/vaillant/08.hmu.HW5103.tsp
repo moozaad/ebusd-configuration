@@ -10,9 +10,44 @@ namespace Vaillant;
 
 // @zz(0x08)
 namespace Hmu_HW5103 {
+  /** Current status list from the gateway */
+  @passive
+  @qq(0xf1)
+  @id(MF, 0x3, 0, 0x3)
+  model CurrentStatus {
+    status: hmucode;
+    @maxLength(8) ign: IGN;
+  }
+
   /** default *r */
   @base(MF, 0x11)
   model r_1 {}
+
+  @inherit(r_1)
+  @ext(0)
+  model Status00 {
+    supplytemp: temp;
+    @unit("bar") @divisor(10) waterpressure: UCH;
+    compressormodulation: percent1;
+    compressorstate: UCH;
+    heatingstate: UCH;
+    @maxLength(2) ign: IGN;
+    compressorpower: percent1;
+  }
+
+  /** Heat pump display status */
+  @inherit(r_1)
+  @ext(0x7)
+  model Status07 {
+    power: percent0;
+    @divisor(10) dailyenvyield: energy;
+    display: UCH;
+    heating: BI3;
+    cooling: BI4;
+    hotwater: BI7;
+    @unit("bar") @divisor(30) pressure: UCH;
+    backup: UCH;
+  }
 
   @condition(Id.Id.sw, ">=902")
   @inherit(r_1)
@@ -237,6 +272,12 @@ namespace Hmu_HW5103 {
   }
 
   @inherit(r_7)
+  @ext(0x6, 0x9)
+  model RunDataReturnTemp {
+    value: tempv;
+  }
+
+  @inherit(r_7)
   @ext(0xd, 0xa)
   model RunDataCompressorSpeed {
     @unit("rps")
@@ -269,6 +310,24 @@ namespace Hmu_HW5103 {
   }
 
   @inherit(r_7)
+  @ext(0x56, 0xd)
+  model RunDataFaultList {
+    value: errors;
+  }
+
+  @inherit(r_7)
+  @ext(0x5b, 0xd)
+  model RunDataElectricPowerConsumption {
+    @unit("W") value: EXP;
+  }
+
+  @inherit(r_7)
+  @ext(0x5e, 0xd)
+  model RunDataHeatOutput {
+    @unit("W") value: EXP;
+  }
+
+  @inherit(r_7)
   @ext(0x6a, 0x9)
   model RunDataHighPressure {
     value: pressv;
@@ -283,6 +342,18 @@ namespace Hmu_HW5103 {
   @inherit(r_7)
   @ext(0xa2, 0x8)
   model RunDataCompressorOutletTemp {
+    value: tempv;
+  }
+
+  @inherit(r_7)
+  @ext(0xa6, 0xe)
+  model RunDataCondensationTemp {
+    value: tempv;
+  }
+
+  @inherit(r_7)
+  @ext(0xa7, 0xe)
+  model RunDataEvaporationTemp {
     value: tempv;
   }
 
@@ -382,6 +453,12 @@ namespace Hmu_HW5103 {
   @inherit(r_7)
   @ext(0xde, 0x8)
   model RunDataAirInletTemp {
+    value: tempv;
+  }
+
+  @inherit(r_7)
+  @ext(0xfc, 0x8)
+  model RunDataFlowTemp {
     value: tempv;
   }
 

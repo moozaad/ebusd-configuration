@@ -1,5 +1,6 @@
 import "@ebusd/ebus-typespec";
 import "./_templates.tsp";
+import "./hcmode_inc.tsp";
 import "./b516_inc.tsp";
 using Ebus;
 using Ebus.Num;
@@ -9,6 +10,56 @@ namespace Vaillant;
 
 // @zz(0x76)
 namespace Vwz {
+  /** Operating mode requested by the controller */
+  @passive
+  @write
+  @qq(0x10)
+  @id(MF, 0x10, 0)
+  model SetMode {
+    hcmode: hcmode;
+    flowtempdesired: temp1;
+    @maxLength(6) ign: IGN;
+  }
+
+  @passive
+  @id(MF, 0x11, 1)
+  model Status01 {
+    ...Hcmode_inc.Status01;
+  }
+
+  /** Hydraulic station inputs */
+  @passive
+  @qq(0x10)
+  @id(MF, 0x12, 0xf)
+  model WaterSide {
+    @out outputs: UCH;
+    @out valvemode: UCH;
+    storagetemp: temp;
+    inputs: UCH;
+    supplytemp: temp;
+    @unit("bar") @divisor(10) pressure: UCH;
+  }
+
+  /** Building circuit measurements sent by the HMU */
+  @passive
+  @qq(0x03)
+  @id(MF, 0x12, 0x13, 0)
+  model StationState {
+    @out
+    @unit("bar")
+    @divisor(10)
+    pressure: UCH;
+
+    @out @unit("l/h") flow: UIN;
+    @out state: UCH;
+  }
+
+  @passive
+  @id(MF, 0x3, 0, 1)
+  model CurrentError {
+    value: errors;
+  }
+
   // additions from PR 330 for HMU;0901;5103 / VWZ;0522;5103
   // Test menus on VWZ. EnableTest message needs to be sent before each of the read messages work.
 
