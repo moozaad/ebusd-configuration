@@ -2,6 +2,7 @@ import "@ebusd/ebus-typespec";
 import "./_templates.tsp";
 import "./hcmode_inc.tsp";
 import "./errors_inc.tsp";
+import "./b531_inc.tsp";
 using Ebus;
 using Ebus.Num;
 using Ebus.Dtm;
@@ -88,6 +89,16 @@ namespace Hmu_HW5103 {
   model FlowReference {
     @out reference: temp1;
     response: UIN;
+  }
+
+  /** Operating envelope temperatures and raw capability flags */
+  @passive
+  @qq(0x10)
+  @id(MF, 0x7, 0xa)
+  model OperatingEnvelope {
+    temp1: temp1;
+    temp2: temp1;
+    flags: U1L;
   }
 
   /** Internal identifier, distinct from the scan ID */
@@ -942,5 +953,6 @@ namespace Hmu_HW5103 {
   union _includes {
     Hcmode_inc,
     Errors_inc,
+    B531_inc,
   }
 }
