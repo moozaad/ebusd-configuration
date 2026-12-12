@@ -539,6 +539,405 @@ namespace Hmu_HW5103 {
     value: EXP;
   }
 
+  // Gateway (F1) reads the same identification and compressor layouts.
+  @passive
+  @qq(0xf1)
+  @id(MF, 0x9, 0x28, 2)
+  model GatewayDeviceInfo {
+    ...DeviceInfo;
+  }
+
+  @passive
+  @qq(0xf1)
+  @id(MF, 0x11, 0x18, 3)
+  model CompressorCool {
+    ...CompressorHwc;
+  }
+
+  @passive
+  @qq(0xf1)
+  @base(MF, 0x9, 0x54, 0x2, 0)
+  model u_09 {
+    @maxLength(4) ign: IGN;
+  }
+
+  @inherit(u_09)
+  @ext(0x4, 0xa)
+  model RunDataESC {
+    value: yesno;
+  }
+
+  @inherit(u_09)
+  @ext(0x19, 0xa)
+  model RunDataFourWayValve {
+    value: onoff;
+  }
+
+  @inherit(u_09)
+  @ext(0x48, 0xd)
+  model RunDataReqOpMode {
+    value: UCH;
+  }
+
+  @inherit(u_09)
+  @ext(0x49, 0xd)
+  model RunDataCurOpMode {
+    @values(Values_hmucuropmode)
+    value: UCH;
+  }
+
+  @inherit(u_09)
+  @ext(0x4a, 0xd)
+  model RunDataDesiredFlowTemp {
+    value: tempv;
+  }
+
+  @inherit(u_09)
+  @ext(0x4e, 0xd)
+  model RunDataNoiseReductionDemand {
+    value: yesno;
+  }
+
+  @inherit(u_09)
+  @ext(0x55, 0xd)
+  model RunDataEmergencyList {
+    code1: UIN;
+    code2: UIN;
+    code3: UIN;
+    code4: UIN;
+    code5: UIN;
+  }
+
+  @inherit(u_09)
+  @ext(0x77, 0xb)
+  model RunDataHwcOperationMode {
+    @values(Values_hmuhwcopmode)
+    value: UCH;
+  }
+
+  @inherit(u_09)
+  @ext(0x7c, 0x8)
+  model RunDataInverterCurrentLimit {
+    @unit("A")
+    value: EXP;
+  }
+
+  @inherit(u_09)
+  @ext(0x85, 0xb)
+  model DeviceSpecificNumber {
+    value: UIN;
+  }
+
+  @inherit(u_09)
+  @ext(0xa8, 0xe)
+  model RunDataTargetSuperheat {
+    @unit("K")
+    value: EXP;
+  }
+
+  @inherit(u_09)
+  @ext(0xa9, 0xe)
+  model RunDataSuperheat {
+    @unit("K")
+    value: EXP;
+  }
+
+  @inherit(u_09)
+  @ext(0xaa, 0xe)
+  model RunDataSubcooling {
+    @unit("K")
+    value: EXP;
+  }
+
+  @inherit(u_09)
+  @ext(0xac, 0xe)
+  model RunDataTargetSubcooling {
+    @unit("K")
+    value: EXP;
+  }
+
+  @inherit(u_09)
+  @ext(0xb6, 0x8)
+  model RunDataRefrigerantBuildHexTemp {
+    value: tempv;
+  }
+
+  @inherit(u_09)
+  @ext(0xba, 0x8)
+  model RunDataBuildingHexOutletTemp {
+    value: tempv;
+  }
+
+  @inherit(u_09)
+  @ext(0xba, 0x9)
+  model RunDataVortexFlow {
+    @unit("l/h")
+    value: EXP;
+  }
+
+  @inherit(u_09)
+  @ext(0xbc, 0x9)
+  model RunDataVortexFlowDN15 {
+    @unit("l/h")
+    value: EXP;
+  }
+
+  @inherit(u_09)
+  @ext(0xbd, 0x9)
+  model RunDataVortexFlowDN20 {
+    @unit("l/h")
+    value: EXP;
+  }
+
+  @inherit(u_09)
+  @ext(0xc4, 0x8)
+  model RunDataBuildingHexInletTemp {
+    value: tempv;
+  }
+
+  @inherit(u_09)
+  @ext(0xe1, 0xb)
+  model RunStatsCrankCaseHeaterHours {
+    value: hoursum;
+  }
+
+  @inherit(u_09)
+  @ext(0xe2, 0xb)
+  model RunStatsCrankCaseHeaterSwitches {
+    value: ULG;
+  }
+
+  @inherit(u_09)
+  @ext(0xe3, 0xb)
+  model RunStatsCondensateTrayHeaterHours {
+    value: hoursum;
+  }
+
+  @inherit(u_09)
+  @ext(0xe4, 0xb)
+  model RunStatsCondensateTrayHeaterSwitches {
+    value: ULG;
+  }
+
+  @inherit(u_09)
+  @ext(0xe5, 0xb)
+  model RunStatsCompressorSafetyRelayHours {
+    value: hoursum;
+  }
+
+  @inherit(u_09)
+  @ext(0xe6, 0xb)
+  model RunStatsCompressorSafetyRelaySwitches {
+    value: ULG;
+  }
+
+  @inherit(u_09)
+  @ext(0xea, 0xc)
+  model RunDataBackupHeaterFlowSetpoint {
+    value: tempv;
+  }
+
+  @inherit(u_09)
+  @ext(0xf7, 0x9)
+  model RunDataHighPressureSwitch {
+    value: yesno;
+  }
+
+  enum Values_hmucuropmode {
+    off: 0,
+    heating: 1,
+    hwc: 2,
+    defrost: 4,
+  }
+
+  enum Values_hmuhwcopmode {
+    eco: 0,
+    normal: 1,
+    balanced: 2,
+  }
+
+  enum Values_pumpperc {
+    auto: 49,
+  }
+
+  @passive
+  @qq(0xf1)
+  @base(MF, 0x1a, 0x5, 0xff)
+  model u_1a {
+    @maxLength(3) ign: IGN;
+  }
+
+  @inherit(u_1a)
+  @ext(0x32, 0x40)
+  model OperatingHoursPowered {
+    value: hoursum;
+  }
+
+  @inherit(u_1a)
+  @ext(0x32, 0x41)
+  model OperatingHoursHc {
+    value: hoursum;
+  }
+
+  @inherit(u_1a)
+  @ext(0x32, 0x43)
+  model OperatingHoursCooling {
+    value: hoursum;
+  }
+
+  @inherit(u_1a)
+  @ext(0x32, 0x44)
+  model OperatingHoursHwc {
+    value: hoursum;
+  }
+
+  @auth("install")
+  @inherit(u_1a)
+  @ext(0x33, 0x16)
+  model BuildingCircuitPumpOutputHeating {
+    /** pump percentage or auto */
+    @values(Values_pumpperc)
+    @minValue(49)
+    @maxValue(100)
+    @unit("%")
+    value: UIN;
+  }
+
+  @auth("install")
+  @inherit(u_1a)
+  @ext(0x33, 0x17)
+  model BuildingCircuitPumpOutputCooling {
+    /** pump percentage or auto */
+    @values(Values_pumpperc)
+    @minValue(49)
+    @maxValue(100)
+    @unit("%")
+    value: UIN;
+  }
+
+  @auth("install")
+  @inherit(u_1a)
+  @ext(0x33, 0x18)
+  model BuildingCircuitPumpOutputHwc {
+    /** pump percentage or auto */
+    @values(Values_pumpperc)
+    @minValue(49)
+    @maxValue(100)
+    @unit("%")
+    value: UIN;
+  }
+
+  @inherit(u_1a)
+  @ext(0x34, 0)
+  model CompressorHours {
+    value: hoursum2;
+  }
+
+  @inherit(u_1a)
+  @ext(0x34, 1)
+  model CompressorStarts {
+    value: UIN;
+  }
+
+  @inherit(u_1a)
+  @ext(0x34, 0x2)
+  model BuildingPumpHours {
+    value: hoursum2;
+  }
+
+  @inherit(u_1a)
+  @ext(0x34, 0x3)
+  model BuildingPumpStarts {
+    value: UIN;
+  }
+
+  @inherit(u_1a)
+  @ext(0x34, 0x6)
+  model FourWayValveHours {
+    value: hoursum2;
+  }
+
+  @inherit(u_1a)
+  @ext(0x34, 0x7)
+  model FourWayValveSwitches {
+    value: UIN;
+  }
+
+  @inherit(u_1a)
+  @ext(0x34, 0x1f)
+  model MaxRemainingPressureHead {
+    @unit("mbar")
+    value: UIN;
+  }
+
+  @inherit(u_1a)
+  @ext(0x34, 0x44)
+  model HwcOperationMode {
+    @values(Values_hmuhwcopmode)
+    value: UIN;
+  }
+
+  @inherit(u_1a)
+  @ext(0x34, 0x51)
+  model Fan1Hours {
+    value: hoursum2;
+  }
+
+  @inherit(u_1a)
+  @ext(0x34, 0x52)
+  model Fan1Starts {
+    value: UIN;
+  }
+
+  // Total counters only. eBUSd 26.1 limits IDs to seven bytes.
+  // Emit ==0 for the final request word to reject dated queries.
+  @passive
+  @qq(0xf1)
+  @base(MF, 0x16, 0x10, 0, 0xff, 0xff)
+  model u_16 {
+    @out
+    @constValue("=0")
+    reserved: U2L;
+    @maxLength(7) ign: IGN;
+    value: energye;
+  }
+
+  @inherit(u_16)
+  @ext(0x42, 0x3)
+  model EnvironmentEnergyHc {}
+
+  @inherit(u_16)
+  @ext(0x42, 0x4)
+  model EnvironmentEnergyHwc {}
+
+  @inherit(u_16)
+  @ext(0x42, 0x5)
+  model EnvironmentEnergyCool {}
+
+  @inherit(u_16)
+  @ext(0x49, 0x3)
+  model HeatGeneratedHc {}
+
+  @inherit(u_16)
+  @ext(0x49, 0x4)
+  model HeatGeneratedHwc {}
+
+  @inherit(u_16)
+  @ext(0x49, 0x5)
+  model HeatGeneratedCool {}
+
+  @inherit(u_16)
+  @ext(0x83, 0x3)
+  model ConsumedElectricalEnergyHc {}
+
+  @inherit(u_16)
+  @ext(0x83, 0x4)
+  model ConsumedElectricalEnergyHwc {}
+
+  @inherit(u_16)
+  @ext(0x83, 0x5)
+  model ConsumedElectricalEnergyCool {}
+
   /** included parts */
   union _includes {
     Hcmode_inc,
