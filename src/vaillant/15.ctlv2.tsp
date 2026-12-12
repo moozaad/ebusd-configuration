@@ -89,6 +89,14 @@ namespace _720 {
   @passive
   @qq(0xf1)
   @inherit(r_1)
+  @ext(0x25, 0)
+  model SystemRegister25 {
+    value: UIN;
+  }
+
+  @passive
+  @qq(0xf1)
+  @inherit(r_1)
   @ext(0x67, 0)
   model SystemTemp67 {
     value: tempv;
@@ -105,9 +113,34 @@ namespace _720 {
   @passive
   @qq(0xf1)
   @inherit(r_1)
+  @ext(0x8f, 0)
+  model SystemRegister8F {
+    value: UIN;
+  }
+
+  @passive
+  @qq(0xf1)
+  @inherit(r_1)
   @ext(0xb6, 0)
   model SystemRegisterB6 {
     value: U1L;
+  }
+
+  @passive
+  @qq(0xf1)
+  @inherit(r_1)
+  @ext(0xef, 0)
+  model SystemTempEF {
+    value: tempv;
+  }
+
+  /** Raw gateway power limitation signal and controller reply */
+  @passive
+  @qq(0xf1)
+  @id(MF, 0x31, 3)
+  model GatewayLpcSignal {
+    @out signal: U1L;
+    response: U1L;
   }
 
   /** default *ri for user level "install" */
@@ -2621,6 +2654,17 @@ namespace _720 {
   }
 
   // Circulation pump timers
+
+  /** Gateway clears one weekday. Match only the observed all-zero slot data. */
+  @passive
+  @qq(0xf1)
+  @id(MF, 0x55, 0xa6, 0xff, 3)
+  model CcTimerClear {
+    @out weekday: UCH;
+    @out @constValue("=0") reserved: ULG;
+    @out @constValue("=0") reserved_1: ULG;
+    response: U1L;
+  }
 
   /** default *r */
   @base(MF, 0x55, 0xa5, 0, 0x3)
