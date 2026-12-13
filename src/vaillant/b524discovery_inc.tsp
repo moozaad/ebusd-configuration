@@ -7,6 +7,7 @@ namespace Vaillant;
 
 /** Passive BASV discovery by the gateway */
 namespace B524Discovery_inc {
+  // All identifiers share one MQTT topic. Pair the value with its identifier.
   /** System information. The identifier determines the meaning of the float. */
   @passive
   @qq(0xf1)
@@ -52,6 +53,7 @@ namespace B524Discovery_inc {
     value: UIN;
   }
 
+  // This passive observation does not set HwcEnabled for conditional reads.
   @inherit(register)
   @ext(1, 0, 1, 0)
   model GatewayHwcEnabled {
@@ -83,6 +85,8 @@ namespace B524Discovery_inc {
     value: UIN;
   }
 
+  // Keep additional circuit types and room mappings raw until nonzero samples
+  // confirm the encoding used by circuits and zones 1 to 3.
   @inherit(register)
   @ext(2, 3, 2, 0)
   model Hc4CircuitType {
