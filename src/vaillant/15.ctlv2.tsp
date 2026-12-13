@@ -1,6 +1,7 @@
 import "@ebusd/ebus-typespec";
 import "./_templates.tsp";
 import "./b516_inc.tsp";
+import "./b524discovery_inc.tsp";
 using Ebus;
 using Ebus.Num;
 using Ebus.Dtm;
@@ -3985,5 +3986,6 @@ namespace _720 {
   /** included parts */
   union _includes {
     B516_inc,
+    B524Discovery_inc,
   }
 }
