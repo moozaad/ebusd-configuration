@@ -127,6 +127,7 @@ namespace _720 {
     @out @values(Values_yesno) value: UCH;
   }
 
+  // Requested hours can be fractional. Check zone status and end time for an active veto.
   @inherit(gatewayAction)
   @ext(3, 0, 0x26, 0)
   model GatewayZ1QuickVetoDuration {
