@@ -1,5 +1,6 @@
 import "@ebusd/ebus-typespec";
 import "./_templates.tsp";
+import "./b516_inc.tsp";
 using Ebus;
 using Ebus.Num;
 using Ebus.Str;
@@ -8,13 +9,16 @@ namespace Vaillant;
 /** Dated statistics requested by the controller. Dates are packed Y/M/D words. */
 namespace B516History_inc {
   // Keep both dates. The returned period can start later than requested.
+  // Exact zero-date totals on VR71 and VWZ still match the longer B516_inc IDs.
   @passive
   @qq(0x10)
   @base(MF, 0x16, 0x10)
   model history {
     @out requested: U2L;
     @maxLength(3) header: HEX;
+    @values(B516_inc.Values_source)
     source: U1L;
+    @values(B516_inc.Values_usage)
     usage: U1L;
     returned: U2L;
     value: energye;
@@ -85,6 +89,9 @@ namespace B516History_inc {
   @qq(0x10)
   @id(MF, 0x16, 0x11)
   model HistoryInfo {
-    @maxLength(9) data: HEX;
+    // Consume the remaining reply (HEX:*). Bare HEX consumes one byte.
+    @minLength(0)
+    @maxLength(9)
+    data: HEX;
   }
 }
