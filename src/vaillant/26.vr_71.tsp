@@ -1,5 +1,6 @@
 import "@ebusd/ebus-typespec";
 import "./_templates.tsp";
+import "./b516history_inc.tsp";
 import "./errors_inc.tsp";
 import "./b516_inc.tsp";
 using Ebus;
@@ -150,5 +151,6 @@ namespace Vr_71 {
   union _includes {
     Errors_inc,
     B516_inc,
+    B516History_inc,
   }
 }

@@ -1,5 +1,6 @@
 import "@ebusd/ebus-typespec";
 import "./_templates.tsp";
+import "./b516history_inc.tsp";
 import "./hcmode_inc.tsp";
 import "./errors_inc.tsp";
 import "./b531_inc.tsp";
@@ -954,5 +955,6 @@ namespace Hmu_HW5103 {
     Hcmode_inc,
     Errors_inc,
     B531_inc,
+    B516History_inc,
   }
 }
