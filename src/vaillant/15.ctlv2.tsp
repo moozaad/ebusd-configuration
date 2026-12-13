@@ -2591,7 +2591,8 @@ namespace _720 {
 
   // ##### Timers #####
 
-  // Observe extra slots only when the gateway requests them. Slot 0 has dedicated reads.
+  // Observe extra slots even before the circuit conditions are known. Counts
+  // and slot 0 retain their conditional reads. Wait for counts before using slots.
   @passive
   @qq(0xf1)
   @base(MF, 0x55, 0xa5, 0, 0)
