@@ -2,7 +2,6 @@ import "@ebusd/ebus-typespec";
 import "./_templates.tsp";
 using Ebus;
 using Ebus.Num;
-using Ebus.Str;
 namespace Vaillant;
 
 /** External power limitation observed at the gateway */
